@@ -16,3 +16,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "UniquantProofs"
+
+[[lean_exe]]
+name = "uniquant-cli"
+root = "UniquantProofs.Step15_VerifiedExecutable"
+

@@ -7,22 +7,16 @@ namespace Uniquant.VerifiedExecutable
 
 open Uniquant.TimeCore Uniquant.LunarAxis
 
-/-- **Ausführbare, exakt gerundete Quantenadresse für rationale Zeitpunkte `t : ℚ`**
-Berechnet `⌊t / (75/1012) + 1/2⌋` ohne Gleitkomma-Rundungsfehler. -/
 def addr_rat (t : ℚ) : ℤ :=
   ⌊t * (1012 : ℚ) / (75 : ℚ) + 1 / 2⌋
 
-/-- **Korrektheitsbeweis des ausführbaren Programms**
-Die ausführbare Funktion `addr_rat` stimmt für jeden rationalen Zeitpunkt `t`
-exakt mit der theoretischen Definition `addr (t : ℝ)` überein. -/
 theorem addr_rat_matches_real (t : ℚ) :
     (addr_rat t : ℝ) = (addr (t : ℝ) : ℝ) := by
   unfold addr_rat addr q
-  congr 1
-  push_cast
-  ring
+  have h : ((t * (1012 : ℚ) / (75 : ℚ) + 1 / 2 : ℚ) : ℝ) =
+      (t : ℝ) / (75 / 1012) + 1 / 2 := by push_cast; ring
+  rw [← h, Rat.floor_cast]
 
-/-- **Einstiegspunkt für das verifizierte Kommandozeilen-Programm `uniquant-cli`** -/
 def runCli (args : List String) : IO Unit := do
   IO.println "UNIQUANT Verified Engine (Lean 4 Kernel Certified)"
   IO.println s!"Quantum q = 75/1012 s | Anchor period = {d_anchor} years"
