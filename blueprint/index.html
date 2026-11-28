@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><title>UNIQUANT-Formal · Proof Blueprint</title>
+<html lang="en"><head><meta charset="utf-8"><title>UNIQUANT-Formal · Proof Blueprint</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;max-width:1100px;margin:2rem auto;padding:0 1rem}
 h1{color:#38bdf8;margin-bottom:.3rem}.badge{background:#065f46;color:#6ee7b7;padding:3px 9px;border-radius:99px;font-size:.8rem;font-weight:600}
@@ -9,7 +9,7 @@ h1{color:#38bdf8;margin-bottom:.3rem}.badge{background:#065f46;color:#6ee7b7;pad
 .card p{margin:0 0 .6rem;font-size:.9rem;color:#94a3b8}.card a{color:#38bdf8;text-decoration:none;font-size:.85rem}
 </style></head><body>
 <h1>UNIQUANT-Formal · Interactive Proof Blueprint</h1>
-<p>Maschinengeprüfte Abhängigkeitsübersicht (Lean 4 + Mathlib) · DOI: <code>10.5281/zenodo.24570873</code></p>
+<p>Machine-checked dependency overview (Lean 4 + Mathlib) · DOI: <code>10.5281/zenodo.24570873</code></p>
 <div class="grid" id="nodes"></div>
 <script>
 const steps=[
@@ -30,5 +30,5 @@ const steps=[
 ["Step 15","VerifiedExecutable","Ausführbare CLI-Engine (uniquant-cli) mit Korrektheitsbeweis","Step15_VerifiedExecutable.lean"],
 ["Step 17","OptimalityProofs","Minimalitäts- & Optimalitätsbeweise für (13, 23, 299, 529)","Step17_OptimalityProofs.lean"]
 ];
-document.getElementById("nodes").innerHTML=steps.map(([s,t,d,f])=>`<div class="card"><span class="badge">Verified in Lean 4</span><h3>${s}: ${t}</h3><p>${d}</p><a href="../lean4/UniquantProofs/${f}">Quellcode öffnen (${f}) →</a></div>`).join("");
+document.getElementById("nodes").innerHTML=steps.map(([s,t,d,f])=>`<div class="card"><span class="badge">Verified in Lean 4</span><h3>${s}: ${t}</h3><p>${d}</p><a href="../lean4/UniquantProofs/${f}">Open source (${f}) →</a></div>`).join("");
 </script></body></html>

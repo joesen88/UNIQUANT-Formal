@@ -3,7 +3,7 @@ import Mathlib.Tactic
 set_option linter.style.header false
 namespace Uniquant.ExactQuadraticProgramming
 
-/-- **Strikte Konvexität der Ridge-QP-Hesse-Matrix (`bounded_qp` in `fit_phase_targets_quant.py`)** -/
+/-- **Strict convexity of ridge-QP Hessian (`bounded_qp` in `fit_phase_targets_quant.py`)** -/
 theorem ridge_qp_strictly_convex (j₁ j₂ r₁ r₂ x₁ x₂ : ℝ)
     (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) (hx : x₁ ≠ 0 ∨ x₂ ≠ 0) :
     0 < (j₁ * x₁ + j₂ * x₂) ^ 2 + r₁ ^ 2 * x₁ ^ 2 + r₂ ^ 2 * x₂ ^ 2 := by
@@ -16,7 +16,7 @@ theorem ridge_qp_strictly_convex (j₁ j₂ r₁ r₂ x₁ x₂ : ℝ)
     have h1_nn : 0 ≤ r₁ ^ 2 * x₁ ^ 2 := by positivity
     linarith
 
-/-- **Polytop-Äquivalenz der L1-Schranke (`constraints` in `fit_phase_targets_quant.py`)** -/
+/-- **Polytope equivalence of L1 bound (`constraints` in `fit_phase_targets_quant.py`)** -/
 theorem l1_ball_polytope_equiv (x₀ x₁ C : ℝ) :
 
     |x₀| + |x₁| ≤ C ↔

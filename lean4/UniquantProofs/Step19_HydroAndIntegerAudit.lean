@@ -3,7 +3,7 @@ import Mathlib.Tactic
 set_option linter.style.header false
 namespace Uniquant.HydroAndIntegerAudit
 
-/-- **Symmetrische Trunc-Division (Ungerade Vorzeichen-Symmetrie, `quant_integer_ledger.py`)**
+/-- **Symmetric trunc division (Odd sign symmetry, `quant_integer_ledger.py`)**
 Die ganzzahlige Division zur Null hin `Int.tdiv` erfüllt exakt `(-N).tdiv D = -(N.tdiv D)`,
 was die exakte Reversibilität unter Flussumkehr `Q ↦ -Q` garantiert. -/
 theorem trunc_div_odd_symmetry (N D : ℤ) :
@@ -19,13 +19,13 @@ theorem trunc_div_mod_exact (N D : ℤ) :
   dsimp only
   ring
 
-/-- **CUSUM-Rekursion: Nicht-Negativität und Epochen-Reset (`quant_integer_diagnostics.py`)** -/
+/-- **CUSUM recursion: non-negativity and epoch reset (`quant_integer_diagnostics.py`)** -/
 theorem cusum_nonneg_and_reset (S_prev u k : ℚ) (huk : u ≤ k) :
     0 ≤ max (0 : ℚ) (S_prev + u - k) ∧ max (0 : ℚ) (0 + u - k) = 0 := by
   refine ⟨le_max_left 0 _, max_eq_left ?_⟩
   linarith
 
-/-- **Tridiagonale M-Matrix-Diagonaldominanz (`quant_integer_solver.py`)** -/
+/-- **Tridiagonal M-matrix diagonal dominance (`quant_integer_solver.py`)** -/
 theorem tridiag_m_matrix_strict_dominance (d l u : ℝ)
     (hl : l ≤ 0) (hu : u ≤ 0) (hδ : 0 < d + l + u) :
 
@@ -33,7 +33,7 @@ theorem tridiag_m_matrix_strict_dominance (d l u : ℝ)
   rw [abs_of_nonpos hl, abs_of_nonpos hu]
   linarith
 
-/-- **Impuls-Kontrolllängen-Teleskopsumme (`review_quant_boundary_reaches.py`)** -/
+/-- **Momentum control-length telescoping sum (`review_quant_boundary_reaches.py`)** -/
 theorem impulse_control_lengths_sum (dx₀ dx₁ dx₂ : ℝ) :
     dx₀ / 2 + (dx₀ + dx₁) / 2 + (dx₁ + dx₂) / 2 + dx₂ / 2 = dx₀ + dx₁ + dx₂ := by
   ring

@@ -1,0 +1,90 @@
+import glob, re
+
+pairs = [
+    ("Exaktes Zertifikat", "Exact certificate"),
+    ("Kalibrierung des Zeitquants", "Calibration of the time quantum"),
+    ("Großkarten-Wert", "Great Chart value"),
+    ("Modulares Inverses der Schrittweite", "Modular inverse of step size"),
+    ("Exakter Startwert der Lunar-Parabel", "Exact initial value of the lunar parabola"),
+    ("Ausführbare, exakt gerundete Quantenadresse", "Executable exact rounded quantum address"),
+    ("Korrektheitsbeweis des ausführbaren Programms", "Correctness proof of executable program"),
+    ("Einstiegspunkt für das verifizierte Kommandozeilen-Programm", "Entry point for verified CLI program"),
+    ("Optimalität", "Optimality"),
+    ("Primzahl-Eigenschaft der beiden UNIQUANT-Moduli", "Primality of the two UNIQUANT moduli"),
+    ("Teilerfremdheit und kleinstes gemeinsames Vielfaches", "Coprimality and least common multiple"),
+    ("Minimalität des Gitter-Nenners", "Minimality of the lattice denominator"),
+    ("Exakte Grenzpunkt-Zählung für das 35-Klassen-Gitter", "Exact boundary point count for the 35-class lattice"),
+    ("Orthogonale Invarianz des Skalarprodukts", "Orthogonal invariance of inner product"),
+    ("Orthogonale Normerhaltung", "Orthogonal norm conservation"),
+    ("Abgeschlossenheit orthogonaler 3D-Transformationen", "Closure of orthogonal 3D transformations"),
+    ("Symmetrische Trunc-Division", "Symmetric trunc division"),
+    ("Ungerade Vorzeichen-Symmetrie", "Odd sign symmetry"),
+    ("CUSUM-Rekursion: Nicht-Negativität und Epochen-Reset", "CUSUM recursion: non-negativity and epoch reset"),
+    ("Tridiagonale M-Matrix-Diagonaldominanz", "Tridiagonal M-matrix diagonal dominance"),
+    ("Impuls-Kontrolllängen-Teleskopsumme", "Momentum control-length telescoping sum"),
+    ("Burrows' Delta: Exakte Kürzung des Korpus-Mittelwerts", "Burrows' Delta: exact cancellation of corpus mean"),
+    ("Konsonantenfolgen-Kodierung", "Consonant-sequence encoding"),
+    ("Altägyptischer Kalender & Schwebungsformel", "Ancient Egyptian calendar & synodic beat formula"),
+    ("Normierter Rangplatz-Score", "Normalized rank score"),
+    ("V5-Kern-Satz", "V5 Kernel Theorem"),
+    ("Kontraktions-Sicherheitsmarge", "Contraction safety margin"),
+    ("Eindeutigkeit der kanonischen Volumen-Klammerung", "Uniqueness of canonical volume bracketing"),
+    ("Posterior-Schranken", "Posterior bounds"),
+    ("Trapez-Quadratur-Exaktheit für lineare Flüsse", "Trapezoidal quadrature exactness for linear flows"),
+    ("Konvexe Zulässigkeit von Backtracking-Schritten", "Convex feasibility of backtracking steps"),
+    ("Minimale L1-Einwärts-Projektion", "Minimal L1 inward projection"),
+    ("Exakter quadrierter RMS-Gewinn-Guard", "Exact squared RMS gain guard"),
+    ("Cut-Cell-Rampen-Integral", "Cut-cell ramp integral"),
+    ("CUDA-Fehler-Einfrier-Invariante", "CUDA failure-freeze invariant"),
+    ("Spekulative Lookup-Äquivalenz", "Speculative lookup equivalence"),
+    ("Verlustfreie Haupt-/Rest-Akkumulation", "Lossless main/remainder accumulation"),
+    ("Bijektivität ganzzahliger Quanten-Ursprungsverschiebungen", "Bijectivity of integer quantum origin shifts"),
+    ("Proportionale Donor-Aufteilung ohne Überziehung", "Proportional donor apportionment without overdraft"),
+    ("Kein Rückstau bei blockierten Transfers", "No backlog on blocked transfers"),
+    ("Teleskop-Erhaltung bei Zwei-Zellen-Transfer", "Telescoping conservation for two-cell transfer"),
+    ("Dyadische Gitterverfeinerung", "Dyadic lattice refinement"),
+    ("Garantierte ℓ∞-Fehlerschranke", "Guaranteed L-infinity error bound"),
+    ("Zeilenskalierungs-Invarianz", "Row-scaling invariance"),
+    ("Halbwert-Rundung zur geraden Zahl", "Half-tie rounding to even"),
+    ("Halbwert-Stagnationsschutz", "Half-tie stagnation guard"),
+    ("Exakte Zweierpotenz-Skalierung", "Exact power-of-two scaling"),
+    ("Hydrostatisches Flächenmoment", "Hydrostatic area moment"),
+    ("Positivität und Schranke der hydraulischen Tiefe im Trapezprofil", "Positivity and bound of hydraulic depth in trapezoidal channel"),
+    ("Positivität des CFL-Zeitschritts", "Positivity of CFL time step"),
+    ("Kausale Stencil-Garantie", "Causal stencil guarantee"),
+    ("Hierarchische Gewichts-Normierung", "Hierarchical weight normalization"),
+    ("Skaleninvarianz des normierten Residuums unter Einheiten-Wechsel", "Scale invariance of normalized residual under unit change"),
+    ("Minimal Hitting Set der 10×11-Vorhersagematrix", "Minimal hitting set of the 10x11 prediction matrix"),
+    ("Linear-A-Bruchzeichen: Hauptnenner 120", "Linear A fraction signs: common denominator 120"),
+    ("Zwei-Glieder-Rekonstruktion eines 128-Bit-Zählers", "Two-limb reconstruction of a 128-bit numerator"),
+    ("256-Bit-Schulbuchmultiplikation", "256-bit schoolbook multiplication"),
+    ("Strikte Konvexität der Ridge-QP-Hesse-Matrix", "Strict convexity of ridge-QP Hessian"),
+    ("Polytop-Äquivalenz der L1-Schranke", "Polytope equivalence of L1 bound"),
+    ("Zweiphasen-Massenerhaltung Schwebstoff + Sohle", "Two-phase mass conservation suspended + bed"),
+    ("Nicht-Negativität des tiefenabhängigen Formfaktors", "Non-negativity of depth-dependent form factor"),
+    ("Thermodynamische Dissipativität der Zusatz-Slip-Reibung", "Thermodynamic dissipativity of added slip friction"),
+    ("Intervall-Schnitt- und Lücken-Dualität", "Interval overlap and gap duality"),
+    ("Exakte Varianzzerlegung", "Exact variance decomposition"),
+    ("Shannons Unicity Distance", "Shannon's Unicity Distance"),
+    ("Vorzeichen-Test der Formel-Expansion", "Sign test of formula expansion"),
+    ("16-Byte-Alignment-Schranken im GPU-Shared-Memory", "16-byte alignment bounds in GPU shared memory"),
+    ("Konvexe Pegel-Interpolation ohne Überschwingen", "Convex stage interpolation without overshoot"),
+    ("Exakte Nulldurchgangs-Zeit bei Strömungsumkehr", "Exact zero-crossing time on flow reversal"),
+    ("Volumen-gewichtetes Zellflächen-Mittel", "Volume-weighted cell-face average"),
+    ("Rusanov-Impulsfluss-Konsistenz im Gleichgewicht", "Rusanov momentum-flux consistency at equilibrium"),
+    ("Exakte Wiederherstellung einer Zeitverschiebung", "Exact recovery of a time shift"),
+    ("Deterministische SHA-256-Series-ID-Invarianz unter kanonischer Sortierung", "Deterministic SHA-256 series-ID invariance under canonical sorting"),
+]
+
+def tr(m):
+    s = m.group(0)
+    for de, en in pairs:
+        s = s.replace(de, en)
+    return s
+
+for p in sorted(glob.glob("/home/joe/UNIQUANT-Formal/lean4/UniquantProofs/Step*.lean")):
+    txt = open(p, encoding="utf-8").read()
+    txt = re.sub(r'/--.*?-/', tr, txt, flags=re.S)
+    txt = re.sub(r'--.*', tr, txt)
+    open(p, "w", encoding="utf-8").write(txt)
+print("Done.")

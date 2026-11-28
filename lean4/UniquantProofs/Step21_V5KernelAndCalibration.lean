@@ -3,7 +3,7 @@ import Mathlib.Tactic
 set_option linter.style.header false
 namespace Uniquant.V5KernelAndCalibration
 
-/-- **V5-Kern-Satz 1: Kontraktions-Sicherheitsmarge (`MARGIN_NUM / 2^23 < 1`)**
+/-- **V5 Kernel Theorem 1: Contraction safety margin (`MARGIN_NUM / 2^23 < 1`)**
 In `elbe_v5_core.h` gilt `MARGIN_NUM = 8388600` und `MARGIN_SHIFT = 23`.
 Damit ist der Sicherheitsfaktor strikt kleiner als `1` und nicht-negativ,
 sodass donor-begrenzte Abflüsse niemals zu negativen Zellvolumina führen. -/
@@ -12,7 +12,7 @@ theorem v5_margin_strictly_below_one :
     (8388600 : ℚ) / (2 ^ 23 : ℚ) < 1 := by
   norm_num
 
-/-- **V5-Kern-Satz 2: Eindeutigkeit der kanonischen Volumen-Klammerung (`invert_volume`)**
+/-- **V5 Kernel Theorem 2: Uniqueness of canonical volume bracketing (`invert_volume`)**
 Ist `poly(k) = a * k² + bp * k` mit `a ≥ 0` und `bp > 0` streng monoton für `k ≥ 0`,
 dann gibt es zu jedem Zielvolumen `c` höchstens ein `k ≥ 0` mit
 `poly(k) ≤ c < poly(k + 1)` — völlig unabhängig von der Newton-Startschätzung. -/
@@ -30,7 +30,7 @@ theorem canonical_bracket_unique (a bp : ℤ) (ha : 0 ≤ a) (hbp : 0 < bp)
     have hmono : a * (k₂ + 1) ^ 2 + bp * (k₂ + 1) ≤ a * k₁ ^ 2 + bp * k₁ := by nlinarith
     linarith
 
-/-- **Calibrate Before You Decipher: Posterior-Schranken (`Table 4`)**
+/-- **Calibrate Before You Decipher: Posterior bounds (`Table 4`)**
 Bei Gleichverteilung über `10` Hypothesen (`H0 .. H9`) und `6` widersprechenden
 Tests pro Alternative mit Gewicht `ε ∈ [0, 1]` liegt das Verhältnis
 `1 / (1 + 9 * ε^6)` stets im Intervall `[1/10, 1]`. -/

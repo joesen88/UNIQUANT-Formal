@@ -26,8 +26,8 @@ def runCli (args : List String) : IO Unit := do
   | [nStr] =>
     match nStr.toInt? with
     | some n => IO.println s!"tau({n}) = {tau_rat n} q"
-    | none   => IO.println s!"Unbekanntes Argument: {nStr}"
-  | _ => IO.println "Aufruf: lake exe uniquant-cli [Ankerjahr_n]"
+    | none   => IO.println s!"Unknown argument: {nStr}"
+  | _ => IO.println "Usage: lake exe uniquant-cli [anchor_year_n]"
 
 end Uniquant.VerifiedExecutable
 
