@@ -15,7 +15,7 @@ Strukturierte, maschinengeprüfte Formalisierung des UNIQUANT-Gesamtwerks (*J. C
 - [x] **Step 06 (`Step06_ResearchBridges.lean`)**: Prädikatentransport, Bit-Schranke `n ≤ b`, Spiegelsymmetrie-Gegenbeispiel & `TargetBridge`.
 
 ### Phase 2: Weitere Sätze aus den Papern (Steps 07 – 14)
-- [ ] **Step 07 (`Step07_DriftAndScale.lean`)**: Rotations-Driftterme (Coriolis/Zentrifugal) & `23^k`-Skalenleiter-Invarianz.
+- [x] **Step 07 (`Step07_DriftAndScale.lean`)**: Rotations-Driftterme (Coriolis/Zentrifugal) & `23^k`-Skalenleiter-Invarianz.
 - [ ] **Step 08 (`Step08_StationNetworkBias.lean`)**: Trend-Bias & effektive Stichprobengröße `N_eff` in Stationsnetzen.
 - [ ] **Step 09 (`Step09_SpectralCounterexamples.lean`)**: Gewichtete Normerhaltung `z†Wz` & Spektrallücken-Kollaps `1/n → 0`.
 - [ ] **Step 10 (`Step10_Base23Arithmetic.lean`)**: Basis-23-Stellenwertsystem & globale Takt-Skalierungsinvarianz.
