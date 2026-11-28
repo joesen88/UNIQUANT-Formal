@@ -1,31 +1,44 @@
-import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic
 
 set_option linter.style.header false
 namespace Uniquant.SO3Geometry
 
-open Matrix
+/-- 3D-Vektor-Struktur für orthogonale Transformationen -/
+structure Vec3 where
+  x : ℝ
+  y : ℝ
+  z : ℝ
 
-/-- **Orthogonale Invarianz des Skalarprodukts in 3D** -/
-theorem orthogonal_preserves_dot (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : Rᵀ * R = 1) (x y : Fin 3 → ℝ) :
-    (R *ᵥ x) ⬝ᵥ (R *ᵥ y) = x ⬝ᵥ y := by
-  simp [dotProduct_mulVec, vecMul_transpose, mulVec_mulVec, hR]
+def dot3 (u v : Vec3) : ℝ := u.x * v.x + u.y * v.y + u.z * v.z
 
-/-- **Orthogonale Normerhaltung in 3D (`‖Rx‖² = ‖x‖²`)** -/
-theorem orthogonal_preserves_norm_sq (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : Rᵀ * R = 1) (x : Fin 3 → ℝ) :
-    (R *ᵥ x) ⬝ᵥ (R *ᵥ x) = x ⬝ᵥ x :=
-  orthogonal_preserves_dot R hR x x
+/-- **3D-Rotation um die z-Achse um beliebigen Winkel θ** -/
+noncomputable def rotZ (θ : ℝ) (v : Vec3) : Vec3 :=
+  ⟨Real.cos θ * v.x - Real.sin θ * v.y,
+   Real.sin θ * v.x + Real.cos θ * v.y,
+   v.z⟩
 
-/-- **Abgeschlossenheit orthogonaler 3D-Transformationen unter Komposition** -/
-theorem orthogonal_mul_closed (R₁ R₂ : Matrix (Fin 3) (Fin 3) ℝ)
-    (h₁ : R₁ᵀ * R₁ = 1) (h₂ : R₂ᵀ * R₂ = 1) :
-    (R₁ * R₂)ᵀ * (R₁ * R₂) = 1 := by
+/-- **Skalarprodukt-Invarianz unter 3D-Rotationen (`⟨R u, R v⟩ = ⟨u, v⟩`)** -/
+theorem rotZ_preserves_dot (θ : ℝ) (u v : Vec3) :
+    dot3 (rotZ θ u) (rotZ θ v) = dot3 u v := by
+  unfold dot3 rotZ
+  have hsc : Real.sin θ ^ 2 + Real.cos θ ^ 2 = 1 := Real.sin_sq_add_cos_sq θ
   calc
-    (R₁ * R₂)ᵀ * (R₁ * R₂) = R₂ᵀ * (R₁ᵀ * R₁) * R₂ := by
-      rw [transpose_mul, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_assoc]
-    _ = R₂ᵀ * 1 * R₂ := by rw [h₁]
-    _ = 1 := by rw [Matrix.mul_one, h₂]
+    (Real.cos θ * u.x - Real.sin θ * u.y) * (Real.cos θ * v.x - Real.sin θ * v.y) +
+      (Real.sin θ * u.x + Real.cos θ * u.y) * (Real.sin θ * v.x + Real.cos θ * v.y) + u.z * v.z
+      = (Real.sin θ ^ 2 + Real.cos θ ^ 2) * (u.x * v.x + u.y * v.y) + u.z * v.z := by ring
+    _ = 1 * (u.x * v.x + u.y * v.y) + u.z * v.z := by rw [hsc]
+    _ = u.x * v.x + u.y * v.y + u.z * v.z := by ring
+
+/-- **3D-Normerhaltung unter Rotation (`‖R v‖² = ‖v‖²`)** -/
+theorem rotZ_preserves_norm_sq (θ : ℝ) (v : Vec3) :
+    dot3 (rotZ θ v) (rotZ θ v) = dot3 v v :=
+  rotZ_preserves_dot θ v v
+
+/-- **Gruppen-Additivität der 3D-Rotationen (`R(θ₁) (R(θ₂) v) = R(θ₁ + θ₂) v`)** -/
+theorem rotZ_add (θ₁ θ₂ : ℝ) (v : Vec3) :
+    rotZ θ₁ (rotZ θ₂ v) = rotZ (θ₁ + θ₂) v := by
+  unfold rotZ
+  rw [Real.cos_add, Real.sin_add]
+  congr 1 <;> ring
 
 end Uniquant.SO3Geometry

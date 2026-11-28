@@ -15,3 +15,5 @@ import UniquantProofs.Step14_NumericalVerification
 import UniquantProofs.Step15_VerifiedExecutable
 import UniquantProofs.Step17_OptimalityProofs
 import UniquantProofs.Step18_SO3Geometry
+import UniquantProofs.Step19_HydroAndIntegerAudit
+import UniquantProofs.Step20_CorpusAndCalendarInvariants
