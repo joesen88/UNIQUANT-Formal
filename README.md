@@ -20,7 +20,7 @@ Strukturierte, maschinengeprüfte Formalisierung des UNIQUANT-Gesamtwerks (*J. C
 - [x] **Step 09 (`Step09_SpectralCounterexamples.lean`)**: Gewichtete Normerhaltung `z†Wz` & Spektrallücken-Kollaps `1/n → 0`.
 - [x] **Step 10 (`Step10_Base23Arithmetic.lean`)**: Basis-23-Stellenwertsystem & globale Takt-Skalierungsinvarianz.
 - [x] **Step 11 (`Step11_LinearFlows.lean`)**: Lineare Strömungs-Kernformeln & Massenerhaltung auf 23er-Zellen.
-- [ ] **Step 12 (`Step12_DatedRecord.lean`)**: Datierte Ereignis-Kette & Schutz vor Index-Verschiebung.
+- [x] **Step 12 (`Step12_DatedRecord.lean`)**: Datierte Ereignis-Kette & Schutz vor Index-Verschiebung.
 - [ ] **Step 13 (`Step13_ProgramRoadmap.lean`)**: Logische Konsistenz der 5 Programmsäulen.
 - [ ] **Step 14 (`Step14_NumericalVerification.lean`)**: Exakte Prüf-Zertifikate für `zyklus23.py`.
 
