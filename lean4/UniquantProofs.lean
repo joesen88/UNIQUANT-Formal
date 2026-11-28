@@ -13,3 +13,5 @@ import UniquantProofs.Step12_DatedRecord
 import UniquantProofs.Step13_ProgramRoadmap
 import UniquantProofs.Step14_NumericalVerification
 import UniquantProofs.Step15_VerifiedExecutable
+import UniquantProofs.Step17_OptimalityProofs
+import UniquantProofs.Step18_SO3Geometry

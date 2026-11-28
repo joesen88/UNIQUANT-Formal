@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>UNIQUANT-Formal · Proof Blueprint</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;max-width:1100px;margin:2rem auto;padding:0 1rem}
+h1{color:#38bdf8;margin-bottom:.3rem}.badge{background:#065f46;color:#6ee7b7;padding:3px 9px;border-radius:99px;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;margin-top:1.5rem}
+.card{background:#1e293b;border:1px solid #334155;border-left:5px solid #10b981;border-radius:8px;padding:1rem}
+.card h3{margin:0 0 .4rem;font-size:1.05rem;color:#f8fafc}
+.card p{margin:0 0 .6rem;font-size:.9rem;color:#94a3b8}.card a{color:#38bdf8;text-decoration:none;font-size:.85rem}
+</style></head><body>
+<h1>UNIQUANT-Formal · Interactive Proof Blueprint</h1>
+<p>Maschinengeprüfte Abhängigkeitsübersicht (Lean 4 + Mathlib) · DOI: <code>10.5281/zenodo.24570873</code></p>
+<div class="grid" id="nodes"></div>
+<script>
+const steps=[
+["Step 01","TimeCore","q = 75/1012 s, Rundungsfehler < 1 q, 529-Jahres-Periode, Schrittweite 9/23","Step01_TimeCore.lean"],
+["Step 02","LunarAxis","Lunar-Parabel auf L = 1,165,824 joe, Schritt 29–30 q, Lunationsdauer","Step02_LunarAxis.lean"],
+["Step 03","PhaseClasses","13/23-Phasengitter (Nenner 299) & unsichtbare Mode cos(2π·299x)","Step03_PhaseClasses.lean"],
+["Step 04","ObserverGeometry","Scheinbeschleunigung -2κv²/(1+κr)³, Relativ- & Zentralstrahl-Mehrdeutigkeit","Step04_ObserverGeometry.lean"],
+["Step 05","ReferenceTriad","Orthonormalität (e₁, e₂, e₃) & Drei-Anker-Schließbedingung","Step05_ReferenceTriad.lean"],
+["Step 06","ResearchBridges","Prädikatentransport, Bit-Schranke n ≤ b, Spiegelsymmetrie & TargetBridge","Step06_ResearchBridges.lean"],
+["Step 07","DriftAndScale","Coriolis- & Zentrifugal-Driftterme, 23^k-Skalenleiter-Invarianz","Step07_DriftAndScale.lean"],
+["Step 08","StationNetworkBias","Trend-Bias & effektive Stichprobengröße N_eff in Stationsnetzen","Step08_StationNetworkBias.lean"],
+["Step 09","SpectralCounterexamples","Gewichtete Normerhaltung z†Wz & Spektrallücken-Kollaps 1/n → 0","Step09_SpectralCounterexamples.lean"],
+["Step 10","Base23Arithmetic","Basis-23-Stellenwertsystem & globale Takt-Skalierungsinvarianz","Step10_Base23Arithmetic.lean"],
+["Step 11","LinearFlows","Diskrete Massenerhaltung & auslöschungsfreie Trapez-Inversion","Step11_LinearFlows.lean"],
+["Step 12","DatedRecord","Epochen-Anker, Schutz vor Index-Verschiebung & kausale Ordnung","Step12_DatedRecord.lean"],
+["Step 13","ProgramRoadmap","5-Säulen-Programmstruktur & Falsifizierbarkeits-Soundness","Step13_ProgramRoadmap.lean"],
+["Step 14","NumericalVerification","Exakte Prüf-Zertifikate für zyklus23.py & Lunar-Startwert","Step14_NumericalVerification.lean"],
+["Step 15","VerifiedExecutable","Ausführbare CLI-Engine (uniquant-cli) mit Korrektheitsbeweis","Step15_VerifiedExecutable.lean"],
+["Step 17","OptimalityProofs","Minimalitäts- & Optimalitätsbeweise für (13, 23, 299, 529)","Step17_OptimalityProofs.lean"]
+];
+document.getElementById("nodes").innerHTML=steps.map(([s,t,d,f])=>`<div class="card"><span class="badge">Verified in Lean 4</span><h3>${s}: ${t}</h3><p>${d}</p><a href="../lean4/UniquantProofs/${f}">Quellcode öffnen (${f}) →</a></div>`).join("");
+</script></body></html>
