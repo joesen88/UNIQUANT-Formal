@@ -3,7 +3,8 @@
 * **DOI:** `10.5281/zenodo.24570873`
 * **Status:** `40 / 40 Modules Kernel-Verified (Build completed successfully, 0 sorry)`
 * **Author:** J. C. Anders (2026)
-* **Repository:** `https://github.com/joesen88/UNIQUANT-Formal`
+* **Formal Verification Repository:** [`https://github.com/joesen88/UNIQUANT-Formal`](https://github.com/joesen88/UNIQUANT-Formal)
+* **Primary Research & Papers Repository:** [`https://github.com/joesen88/Uniquant23`](https://github.com/joesen88/Uniquant23) (*"How to answer Plato's question: what uniform and orderly motions must be assumed in order to account for the apparent motions of the planets"*)
 
 ---
 
