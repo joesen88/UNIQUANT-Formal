@@ -1,17 +1,74 @@
 # UNIQUANT-Formal: Machine-Verified Mathematics & Scientific Computing in Lean 4
 
-[![DOI](https://shields.io)](https://doi.org)
-[![Lean 4](https://shields.io)](https://lean-lang.org)
-[![Status](https://shields.io)]()
-
-**Author:** J. C. Anders (2026)  
-**Repository:** `joesen88/UNIQUANT-Formal`
+* **DOI:** `10.5281/zenodo.24570873`
+* **Status:** `40 / 40 Modules Kernel-Verified (Build completed successfully, 0 sorry)`
+* **Author:** J. C. Anders (2026)
+* **Repository:** `https://github.com`
 
 ---
 
 ## What is UNIQUANT-Formal?
 
-**UNIQUANT-Formal** is a fully machine-checked formalization of the **UNIQUANT** mathematical and computational framework in **Lean 4** and **Mathlib**, featuring 40 verified modules (`Step01` – `Step40`) across time quantization, observer geometry, verified hydrodynamics V5, and historical calendars.
+**UNIQUANT-Formal** is a fully machine-checked formalization of the **UNIQUANT** mathematical and computational framework in **Lean 4** and **Mathlib**.
 
-For the complete, detailed repository content including all code, proof modules, and instructions, please refer to the full text in the repository documentation.
+Unlike conventional scientific codebases that rely solely on floating-point approximations and unit tests, every theorem, algebraic identity, numerical error bound, and bit-level contract in this repository has been **formally proven and verified by the Lean 4 mathematical kernel** (`0 sorry`, `0 axioms` beyond standard Lean/Mathlib foundations).
 
+### Why Does This Matter?
+
+1. **Zero Hidden Rounding or Cancellation Errors:** Complex physical simulations and chronological models often fail silently due to floating-point drift, catastrophic cancellation, or index shifts. Here, exact rational and integer arithmetic rules are proven to preserve conservation laws and eliminate numerical drift.
+2. **Bit-Exact CPU & GPU Parity:** The formal proofs establish mathematical guarantees for fixed-point solvers, canonical bracketing, and 128/256-bit multi-limb operations, ensuring deterministic, bit-identical execution across Python references, C++ CPUs, and CUDA GPUs.
+3. **Transparent, Auditable Science:** Anyone can clone this repository, run `lake build`, and have the Lean 4 compiler independently verify every claim within seconds—bridging theoretical physics, computational hydrodynamics, and mathematical decipherment.
+
+---
+
+## What is Proven in This Repository? (40 Modules)
+
+### 1. Discrete Time Quantization, Lunar Mechanics & Phase Lattices (`Steps 01–03, 10, 14, 17`)
+* **Fundamental Time Quantum (`Step01`):** Defines the exact rational quantum `q = 75/1012 s`, proves that interval rounding errors never exceed `1 q`, and establishes the `529`-year anchor period (`23^2`) with step size `9/23`.
+* **Lunar Parabola & Lunation Bounds (`Step02`):** Proves exact quadratic stepping bounds (`29–30 q` per `joe`) on the lunar axis `L = 1,165,824 joe` and exact lunation duration bounds.
+* **Rational Phase Lattices & Invisibility (`Step03, Step17`):** Proves the primality and coprimality of `(13, 23)`, the minimality of the common lattice denominator `299 = 13 * 23` (`35` distinct phase classes), and the exact vanishing of the mode `cos(2 * pi * 299 * x)` across all lattice classes.
+* **Base-23 Arithmetic & Calibration (`Step10, Step14`):** Proves lossless positional digit reconstruction in Base-23, global clock-scale invariance (`q -> lambda * q`), and exact rational verification certificates for `zyklus23.py`.
+
+### 2. Observer Geometry, Reference Triads & Spectral Bounds (`Steps 04–09, 12–13, 18`)
+* **Relativistic & Observer Ambiguities (`Step04`):** Derives the apparent zero-point acceleration `-2 * kappa * v^2 / (1 + kappa * r)^3` and proves fundamental degeneracies in relative motion and central-ray observations.
+* **3D Reference Triads & SO(3) Invariants (`Step05, Step18`):** Proves orthonormality of the three-anchor basis `(e1, e2, e3)`, loop closure `T_AB o T_BC o T_CA = id`, and 3D rotational invariance of inner products and norms.
+* **Rotating Frames & Scale Ladders (`Step07`):** Derives exact Coriolis (`-2 * omega * v_perp`) and centrifugal (`-omega^2 * r`) drift terms and proves Reynolds/velocity invariance across `23^k` scale ladders.
+* **Climate Network Bias & Spectral Counterexamples (`Step08, Step09`):** Proves trend-bias separation (`beta_hat = beta + delta_beta`), effective sample-size reduction `N_eff < N` under spatial correlation, weighted norm conservation `z^H W z`, and spectral-gap collapse `1/(n+1) -> 0`.
+* **Causal Records & Falsifiability (`Step06, Step12, Step13`):** Proves logical predicate transport, bit-capacity bounds (`n <= b`), shift-invariance of epoch-anchored timelines, and falsifiability soundness without post-hoc parameter retuning.
+
+### 3. Verified Hydrodynamics V5, Integer Solvers & C++/CUDA Kernels (`Steps 11, 15–16, 19, 21–30, 32–35, 37–40`)
+* **Verified CLI Engine & Blueprint (`Step15, Step16`):** Kompiliert eine ausführbare Datei (`uniquant-cli`), deren rationale Integer-Ausgabe formal bewiesen mit mathematischen Definitionen übereinstimmt, begleitet von einer interaktiven HTML-Proof-Blueprint.
+* **Exact Conservation & Trapezoidal Geometry (`Step11, Step22, Step24, Step29, Step38`):** Beweist diskrete teleskopierende Massenerhaltung, abzugsfreie trapezförmige Tiefeninversion, hydrostatische Flächenmomente, CFL-Zeitschritt-Positivität und linienbasierte Stationsinterpolation.
+* **Tridiagonal M-Matrix Integer Solver (`Step19, Step27, Step28`):** Beweist strikte Zeilendominanz, Invarianz bei dyadischer Gitterverfeinerung, garantierte $L_\infty$-Fehlerschranken sowie Halbrunden-Stagnationsschutz.
+* **Donor-Limited Volume Ledger (`Step21, Step26`):** Beweist proportionale Geberzuordnung ohne Bestandsüberziehung, strikte Kontraktions-Sicherheitsmargen und null Rückstand bei blockierten Transfers.
+* **Bit-Exact Multi-Limb & GPU Kernel Contracts (`Step21, Step23, Step25, Step32, Step37`):** Beweist Eindeutigkeit der kanonischen Volumeneingrenzung über CPU/CUDA hinweg, wurzelfreie RMS-Verstärkungsschutzmechanismen und überlaufrefreie 128/256-Bit-Arithmetik.
+* **Convex Optimization & Two-Phase Physics (`Step33, Step34, Step35, Step39, Step40`):** Beweist strikte Konvexität von Ridge-QP-Hessianen, Polytop-Äquivalenz von L1-Nebenbedingungen, gekoppelte Sedimentmassenerhaltung und Rusanov-Gleichgewichtsfluxkonsistenz.
+
+### 4. Corpus Calibration, Historical Calendars & Decipherment Theory (`Steps 20, 31, 36`)
+* **Stylometry & Ancient Calendars (`Step20`):** Beweist die exakte Aufhebung des Korpus-Mittelwerts in Burrows'-Delta-Z-Score-Differenzen, den 820-Zustands-Konsonantensequenzraum, den altägyptischen 365-Tage-Kalender sowie synodische Beat-Perioden-Identitäten.
+* **Minimal Hitting Sets & Shannon Unicity (`Step31, Step36`):** Beweist kombinatorisch, dass exakt 6 Tests ausreichen, um alle 9 alternativen Hypothesen zu widerlegen, und verifiziert den gemeinsamen Nenner 120 für Lineare-A-Bruchzeichen sowie Monotonieschranken für Shannons Eindeutigkeitsdistanz.
+
+---
+
+## Quick Start & Independent Verification
+
+```bash
+# 1. Clone the repository
+git clone https://github.com
+cd UNIQUANT-Formal/lean4
+
+# 2. Build and verify all 40 proof modules with the Lean 4 kernel
+lake build
+
+# 3. Run the verified executable engine
+lake exe uniquant-cli 529
+```
+
+---
+
+## Repository Structure
+
+* `lean4/UniquantProofs/Step01_*.lean` – `Step40_*.lean`: Die 40 kernel-verifizierten Lean-4-Beweismodule.
+* `blueprint/index.html`: Interaktive visuelle Abhängigkeitsübersicht der Beweisarchitektur.
+* `code/`: Differenzialtest- und Übersetzungsskripte (`differential_test.py`).
+* `.github/workflows/`: Automatisierte Continuous Integration (CI), die jeden Commit mit `lake build` überprüft.
