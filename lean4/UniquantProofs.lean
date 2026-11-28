@@ -22,3 +22,6 @@ import UniquantProofs.Step22_BoundaryAndQPInvariants
 import UniquantProofs.Step23_SquaredGuardsAndNorm1
 import UniquantProofs.Step24_CutCellAndExecutionInvariants
 import UniquantProofs.Step25_WeightRestAndProvenance
+import UniquantProofs.Step28_HalfTieRoundingModes
+import UniquantProofs.Step29_HydroBudgetsAndCFL
+import UniquantProofs.Step30_CausalPhaseOperators
