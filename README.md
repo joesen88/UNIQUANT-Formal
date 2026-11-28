@@ -22,7 +22,7 @@ Strukturierte, maschinengeprüfte Formalisierung des UNIQUANT-Gesamtwerks (*J. C
 - [x] **Step 11 (`Step11_LinearFlows.lean`)**: Lineare Strömungs-Kernformeln & Massenerhaltung auf 23er-Zellen.
 - [x] **Step 12 (`Step12_DatedRecord.lean`)**: Datierte Ereignis-Kette & Schutz vor Index-Verschiebung.
 - [x] **Step 13 (`Step13_ProgramRoadmap.lean`)**: Logische Konsistenz der 5 Programmsäulen.
-- [ ] **Step 14 (`Step14_NumericalVerification.lean`)**: Exakte Prüf-Zertifikate für `zyklus23.py`.
+- [x] **Step 14 (`Step14_NumericalVerification.lean`)**: Exakte Prüf-Zertifikate für `zyklus23.py`.
 
 ### Phase 3–5: Ausbau, Multi-Kernel & Ökosystem (Steps 15 – 26)
 - [ ] **Steps 15–18**: Ausführbares Lean-Programm, HTML-Blueprint, Optimalitätsbeweise (13/23/299), volle `SO(3)`-Geometrie.
