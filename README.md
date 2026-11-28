@@ -25,6 +25,7 @@ Strukturierte, maschinengeprüfte Formalisierung des UNIQUANT-Gesamtwerks (*J. C
 - [x] **Step 14 (`Step14_NumericalVerification.lean`)**: Exakte Prüf-Zertifikate für `zyklus23.py`.
 
 ### Phase 3–5: Ausbau, Multi-Kernel & Ökosystem (Steps 15 – 26)
-- [ ] **Steps 15–18**: Ausführbares Lean-Programm, HTML-Blueprint, Optimalitätsbeweise (13/23/299), volle `SO(3)`-Geometrie.
+- [x] **Step 15 (`Step15_VerifiedExecutable.lean`)**: Ausführbares Lean-Programm (`uniquant-cli`)
+- [ ] **Steps 16–18**: Ausführbares Lean-Programm, HTML-Blueprint, Optimalitätsbeweise (13/23/299), volle `SO(3)`-Geometrie.
 - [ ] **Steps 19–22**: `grind`/`bv_decide`-Automation, KI-Beweissuche, Multi-Kernel-Check (`lake check`), Python-Differential-Testing.
 - [ ] **Steps 23–26**: `Mathlib`-Beiträge, Verifizierter Rust/C-Sensorcode, Palomar Registry, ProofWidgets.
