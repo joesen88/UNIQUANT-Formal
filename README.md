@@ -3,7 +3,7 @@
 * **DOI:** `10.5281/zenodo.24570873`
 * **Status:** `40 / 40 Modules Kernel-Verified (Build completed successfully, 0 sorry)`
 * **Author:** J. C. Anders (2026)
-* **Repository:** `https://github.com`
+* **Repository:** `https://github.com/joesen88/UNIQUANT-Formal`
 
 ---
 
@@ -96,7 +96,7 @@ Every theorem in `UNIQUANT-Formal` corresponds directly to concrete equations an
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com
+git clone https://github.com/joesen88/UNIQUANT-Formal.git
 cd UNIQUANT-Formal/lean4
 
 # 2. Build and verify all 40 proof modules with the Lean 4 kernel
