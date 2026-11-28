@@ -1,5 +1,6 @@
 # UNIQUANT-Formal: Machine-Verified Mathematics & Scientific Computing in Lean 4
 
+* **Formalization Software DOI:** `10.5281/zenodo.24629562`
 * **Based on Research DOI (Uniquant23):** `10.5281/zenodo.24570873`
 * **Status:** `40 / 40 Modules Kernel-Verified (Build completed successfully, 0 sorry)`
 * **Author:** J. C. Anders (2026)
