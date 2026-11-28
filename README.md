@@ -17,7 +17,7 @@ Strukturierte, maschinengeprüfte Formalisierung des UNIQUANT-Gesamtwerks (*J. C
 ### Phase 2: Weitere Sätze aus den Papern (Steps 07 – 14)
 - [x] **Step 07 (`Step07_DriftAndScale.lean`)**: Rotations-Driftterme (Coriolis/Zentrifugal) & `23^k`-Skalenleiter-Invarianz.
 - [x] **Step 08 (`Step08_StationNetworkBias.lean`)**: Trend-Bias & effektive Stichprobengröße `N_eff` in Stationsnetzen.
-- [ ] **Step 09 (`Step09_SpectralCounterexamples.lean`)**: Gewichtete Normerhaltung `z†Wz` & Spektrallücken-Kollaps `1/n → 0`.
+- [x] **Step 09 (`Step09_SpectralCounterexamples.lean`)**: Gewichtete Normerhaltung `z†Wz` & Spektrallücken-Kollaps `1/n → 0`.
 - [ ] **Step 10 (`Step10_Base23Arithmetic.lean`)**: Basis-23-Stellenwertsystem & globale Takt-Skalierungsinvarianz.
 - [ ] **Step 11 (`Step11_LinearFlows.lean`)**: Lineare Strömungs-Kernformeln & Massenerhaltung auf 23er-Zellen.
 - [ ] **Step 12 (`Step12_DatedRecord.lean`)**: Datierte Ereignis-Kette & Schutz vor Index-Verschiebung.

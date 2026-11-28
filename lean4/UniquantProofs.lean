@@ -5,3 +5,5 @@ import UniquantProofs.Step04_ObserverGeometry
 import UniquantProofs.Step05_ReferenceTriad
 import UniquantProofs.Step06_ResearchBridges
 import UniquantProofs.Step07_DriftAndScale
+import UniquantProofs.Step08_StationNetworkBias
+import UniquantProofs.Step09_SpectralCounterexamples
